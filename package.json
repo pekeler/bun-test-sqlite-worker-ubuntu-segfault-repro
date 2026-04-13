@@ -1,0 +1,9 @@
+{
+  "name": "bun-test-sqlite-worker-ubuntu-segfault-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "bun test --concurrent repro.test.js async_hooks_sidecar.test.js --timeout 10000",
+    "repro:ci": "bun run run-loop.js"
+  }
+}
