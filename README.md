@@ -39,7 +39,8 @@ The included workflow runs the smallest proven Ubuntu configuration:
 - `REPRO_PARALLEL_WORKERS=2`
 - `REPRO_WRITES=256`
 - `REPRO_CLOSE_TIMEOUT_MS=10`
-- `8000` loop iterations at the workflow level
+- `20000` loop iterations at the workflow level
+- `3` identical Ubuntu jobs in parallel
 
 One observed Ubuntu failure from this exact shape:
 

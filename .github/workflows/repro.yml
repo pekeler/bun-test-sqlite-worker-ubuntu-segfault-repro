@@ -7,9 +7,13 @@ on:
 
 jobs:
   repro:
-    name: Repro (ubuntu-latest, i3-p2-w256)
+    name: Repro (ubuntu-latest, i3-p2-w256, shard-${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1", "2", "3"]
     env:
       REPRO_ITERATIONS: "3"
       REPRO_PARALLEL_WORKERS: "2"
@@ -25,4 +29,4 @@ jobs:
           bun-version: 1.3.12
 
       - name: Run repro loop
-        run: bun run repro:ci 8000
+        run: bun run repro:ci 20000
